@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticketon Admin - Event Monitor</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>Ticketon Admin</h2>
+        <ul>
+            <li class="active"><i class="fas fa-chart-line"></i> Мониторинг</li>
+            <li><i class="fas fa-ticket-alt"></i> Заказы</li>
+            <li><i class="fas fa-exclamation-triangle"></i> Инциденты <span class="badge">3</span></li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+        <header>
+            <h1>Концерт: Imagine Dragons (Almaty Arena)</h1>
+            <div class="status">Статус: <span class="live">LIVE SALES</span></div>
+        </header>
+
+        <!-- Блок статистики (Квоты) -->
+        <div class="stats-grid">
+            <div class="card">
+                <h3>Фан-зона (Standing)</h3>
+                <div class="progress-bar">
+                    <div class="fill" style="width: 85%;"></div>
+                </div>
+                <p>Продано: 85 / 100</p>
+            </div>
+            <div class="card">
+                <h3>Танцпол (Standing)</h3>
+                <div class="progress-bar">
+                    <div class="fill" style="width: 40%;"></div>
+                </div>
+                <p>Продано: 40 / 100</p>
+            </div>
+            <div class="card">
+                <h3>Сектор А (Seated)</h3>
+                <div class="progress-bar">
+                    <div class="fill" style="width: 92%;"></div>
+                </div>
+                <p>Продано: 460 / 500</p>
+            </div>
+        </div>
+
+        <!-- Блок проблемных транзакций -->
+        <div class="transactions-section">
+            <h2>🚨 Лог транзакций (Gateway Errors)</h2>
+            <p class="subtitle">Транзакции, где оплата прошла, но билет не сформирован.</p>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID Заказа</th>
+                        <th>Клиент</th>
+                        <th>Сумма</th>
+                        <th>Статус Банка</th>
+                        <th>Статус Тикетона</th>
+                        <th>Действие</th>
+                    </tr>
+                </thead>
+                <tbody id="log-table">
+                    <!-- Строки для JS -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
